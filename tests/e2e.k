@@ -19,5 +19,12 @@ fn main() {
 
     // 03: boundary 300s passes
     assert(integration_stripe::decode_event("evt_9", "whsec_live", 1000, 1300, "paid", sig, 500, false).ok);
+    // diagnostic coverage
+    assert(integration_stripe::stripe_diagnostic(0) == "ok");
+    assert(integration_stripe::stripe_diagnostic(1) == "invalid_stripe_event_id");
+    assert(integration_stripe::stripe_diagnostic(2) == "stripe_timestamp_tolerance_exceeded");
+    assert(integration_stripe::stripe_diagnostic(3) == "stripe_v1_signature_invalid");
+    assert(integration_stripe::stripe_diagnostic(99) == "unknown_stripe_error");
+    assert(integration_stripe::stripe_diagnostic(-1) == "unknown_stripe_error");
     print("E2E OK");
 }
