@@ -1,6 +1,6 @@
 namespace integration_stripe;
 import std;
-import .internal.core;
+import .internal.integration_stripe_core;
 
 struct StripeEvent {
     ok:           bool = false,
@@ -18,7 +18,7 @@ fn stripe_diagnostic(rc: i64) -> const u8[:] {
 }
 
 fn sign_payload(secret: const u8[:], ts: i64, payload: const u8[:]) -> u64 {
-    return core::stripe_v1_sig(secret, ts, payload);
+    return integration_stripe_core::stripe_v1_sig(secret, ts, payload);
 }
 
 fn decode_event(
@@ -34,10 +34,10 @@ fn decode_event(
     if event_id.len < 5 || event_id[..4] != "evt_" {
         return StripeEvent { ok: false, rc: 1, .. };
     }
-    if core::abs_i64(now_sec - sig_ts) > 300 {
+    if integration_stripe_core::abs_i64(now_sec - sig_ts) > 300 {
         return StripeEvent { ok: false, rc: 2, .. };
     }
-    if core::stripe_v1_sig(secret, sig_ts, payload) != v1_sig {
+    if integration_stripe_core::stripe_v1_sig(secret, sig_ts, payload) != v1_sig {
         return StripeEvent { ok: false, rc: 3, .. };
     }
     return StripeEvent {

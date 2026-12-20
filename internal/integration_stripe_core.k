@@ -1,4 +1,4 @@
-namespace core;
+namespace integration_stripe_core;
 import std;
 
 fn abs_i64(x: i64) -> i64 { return if x < 0 { -x } else { x }; }
