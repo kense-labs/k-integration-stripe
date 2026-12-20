@@ -1,0 +1,8 @@
+{
+  "scope": "Stripe 支付回调事件解码与验签：校验 evt_ 事件 ID、防重放 300s 时间窗口、签名一致性及重复事件幂等标记。",
+  "domain": "事件 ID 前缀、时间戳偏移窗口、签名匹配与重复事件标志组合。",
+  "mutant": [
+    "event_id.len < 5 || event_id[..4] != \"evt_\"",
+    "event_id.len < 5 || event_id[..4] == \"evt_\""
+  ]
+}
