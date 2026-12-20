@@ -1,6 +1,6 @@
 # k-integration-stripe
 
-K0598 · 支付事件适配 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0598 · 支付事件适配 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 Stripe 支付回调事件解码与验签：校验 evt_ 事件 ID、防重放 300s 时间窗口、签名一致性及重复事件幂等标记。
 
@@ -11,7 +11,7 @@ Stripe 支付回调事件解码与验签：校验 evt_ 事件 ID、防重放 300
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import integration_stripe;`：
 
 ```sh
-k add kense-labs/k-integration-stripe --version "^0.1.0"
+k add kense-labs/k-integration-stripe --version "^0.1.1"
 k lock
 k audit
 ```
