@@ -9,7 +9,7 @@ struct StripeEvent {
     amount_cents: i64  = 0,
 }
 
-fn stripe_diagnostic(rc: i64) -> const u8[:] {
+inline fn stripe_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "invalid_stripe_event_id"; }
     if rc == 2 { return "stripe_timestamp_tolerance_exceeded"; }
@@ -17,11 +17,11 @@ fn stripe_diagnostic(rc: i64) -> const u8[:] {
     return "unknown_stripe_error";
 }
 
-fn sign_payload(secret: const u8[:], ts: i64, payload: const u8[:]) -> u64 {
+inline fn sign_payload(secret: const u8[:], ts: i64, payload: const u8[:]) -> u64 {
     return integration_stripe_core::stripe_v1_sig(secret, ts, payload);
 }
 
-fn decode_event(
+inline fn decode_event(
     event_id:          const u8[:],
     secret:            const u8[:],
     sig_ts:            i64,

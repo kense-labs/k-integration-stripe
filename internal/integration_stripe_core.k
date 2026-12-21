@@ -1,9 +1,9 @@
 namespace integration_stripe_core;
 import std;
 
-fn abs_i64(x: i64) -> i64 { return if x < 0 { -x } else { x }; }
+inline fn abs_i64(x: i64) -> i64 { return if x < 0 { -x } else { x }; }
 
-fn stripe_v1_sig(secret: const u8[:], ts: i64, payload: const u8[:]) -> u64 {
+inline fn stripe_v1_sig(secret: const u8[:], ts: i64, payload: const u8[:]) -> u64 {
     var h: u64 = 1469598103934665603;
     for i in secret.len { h = (h ^ (secret[i] as u64)) * 1099511628211; }
     h = (h ^ (ts as u64)) * 1099511628211;
